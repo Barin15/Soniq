@@ -1,0 +1,31 @@
+
+export const uploadSong = async (req, res) => {
+    try {
+        const { title, artist, genre, album } = req.body;
+
+        if (!title || !artist || !req.file) {
+            return res.status(400).json({
+                message: "Title, artist and audio file are required."
+            });
+        }
+
+        const song = await Song.create({
+            title,
+            artist,
+            genre,
+            album,
+            audioUrl: `/uploads/${req.file.filename}`,
+            uploadedBy: req.user._id
+        });
+
+        res.status(201).json({
+            message: "Song uploaded successfully",
+            song
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
+};
