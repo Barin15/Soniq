@@ -28,7 +28,7 @@ export const register = async (req, res) => {
             });
         }
 
-        if (role && !["user", "musician"].includes(role)) {
+        if (role && !["user", "artist"].includes(role)) {
             return res.status(400).json({
                 message: "Invalid registration role."
             });
